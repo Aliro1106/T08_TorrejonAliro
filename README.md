@@ -1,6 +1,5 @@
-# T08_TorrejonAliro
+# T08_TorrejonAliro - README
 
-Test 08 — Auditoría de un pipeline de datos
 
 1. Descripción
 
