@@ -1,0 +1,8 @@
+DIVISIÓN Y AUDITORÍA COMPLETADAS
+--------------------------------
+Vigas en train: ['V000', 'V001', 'V003', 'V004', 'V005', 'V006', 'V008', 'V009', 'V011']
+Vigas en test: ['V002', 'V007', 'V010']
+Observaciones train: 45
+Observaciones test: 15
+Exclusividad de grupos: APROBADA
+Escalamiento: ajustado solo con train

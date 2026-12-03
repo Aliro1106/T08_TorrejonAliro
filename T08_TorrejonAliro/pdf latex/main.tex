@@ -1,0 +1,184 @@
+
+\documentclass[10pt,a4paper]{article}
+
+% ------------------------------------------------
+% PAQUETES
+% ------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\geometry{
+    left=1.7cm,
+    right=1.7cm,
+    top=1.5cm,
+    bottom=1.5cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\setlist[itemize]{nosep,leftmargin=15pt}
+
+% ------------------------------------------------
+% DOCUMENTO
+% ------------------------------------------------
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Test 08 -- Auditoría de un pipeline de datos}}\\[3pt]
+    {\normalsize Unidad 4}\\[6pt]
+    \textbf{Nombre:} Aliro Torrejón
+\end{center}
+
+\vspace{-3pt}
+\hrule
+\vspace{5pt}
+
+\section*{1. Objetivo}
+
+El objetivo de esta actividad fue auditar un procedimiento de
+preparación de datos destinado al análisis de la relación entre las
+características geométricas y mecánicas de vigas y su deflexión.
+Se revisó el procedimiento original, se identificaron riesgos que
+podían afectar la evaluación y se implementaron correcciones
+verificables.
+
+El conjunto de datos contiene 12 vigas identificadas mediante
+\texttt{beam\_id}, con cinco casos de carga por viga, lo que
+corresponde a 60 observaciones.
+
+\section*{2. Riesgos identificados y correcciones}
+
+\small
+\begin{tabularx}{\textwidth}{
+    >{\raggedright\arraybackslash}p{2.7cm}
+    >{\raggedright\arraybackslash}X
+    >{\raggedright\arraybackslash}X
+}
+\toprule
+\textbf{Riesgo detectado} &
+\textbf{Corrección implementada} &
+\textbf{Prueba o evidencia} \\
+\midrule
+
+Fuga de información en el escalamiento. El escalador se ajustaba
+antes de separar los datos, utilizando también información del
+conjunto de prueba. &
+Primero se separaron los datos. Luego, el escalador se ajustó
+únicamente con entrenamiento mediante \texttt{fit\_transform}
+y se aplicó a prueba mediante \texttt{transform}. &
+La salida de control confirma que el escalamiento fue ajustado
+solo con \texttt{train}. \\
+
+División por observaciones en lugar de por vigas. Casos de una
+misma viga podían quedar tanto en entrenamiento como en prueba. &
+Se utilizó \texttt{GroupShuffleSplit}, empleando
+\texttt{beam\_id} como identificador de grupo. &
+Se obtuvieron nueve vigas en entrenamiento y tres en prueba,
+sin compartir identificadores. \\
+
+Ausencia de una comprobación de exclusividad. No se verificaba
+automáticamente que ambos conjuntos fueran independientes
+respecto de las vigas. &
+Se incorporó una comprobación mediante conjuntos de
+identificadores y la instrucción \texttt{assert}. &
+La prueba de exclusividad se ejecutó correctamente y entregó
+el resultado \texttt{APROBADA}. \\
+
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section*{3. Resultados e interpretación}
+
+La división agrupada asignó nueve vigas a entrenamiento
+(45 observaciones) y tres a prueba (15 observaciones).
+Los identificadores quedaron distribuidos de la siguiente forma:
+
+\begin{itemize}
+    \item \textbf{Train:} V000, V001, V003, V004, V005, V006,
+    V008, V009 y V011.
+    \item \textbf{Test:} V002, V007 y V010.
+\end{itemize}
+
+La exclusividad de grupos fue aprobada, lo que significa que
+ninguna viga aparece simultáneamente en ambos conjuntos.
+Esto permite plantear una evaluación sobre vigas no vistas
+durante el entrenamiento, evitando que distintos casos de carga
+de una misma viga contaminen la prueba.
+
+Aunque se configuró una proporción de prueba de 0,20, la selección
+de grupos completos produjo tres vigas de prueba, equivalentes
+al 25\,\% de las 12 vigas disponibles, debido al redondeo al
+número entero de grupos.
+
+Si posteriormente se incorporara un conjunto de validación,
+este permitiría comparar configuraciones y ajustar
+hiperparámetros sin utilizar el conjunto de prueba para esas
+decisiones. La separación también debería realizarse por
+\texttt{beam\_id}. Dado que solo existen 12 vigas, esta división
+adicional reduciría los datos disponibles para entrenamiento
+y debería considerarse cuidadosamente.
+
+\section*{4. Criterio físico de referencia}
+
+Para una viga en voladizo, empotrada en un extremo y sometida
+a una carga puntual transversal $P$ en su extremo libre, la
+deflexión según la teoría de Euler--Bernoulli es:
+
+\[
+\delta_{EB}=\frac{PL^3}{3EI},
+\qquad
+I=\frac{bh^3}{12}
+\]
+
+Para una sección rectangular:
+
+\[
+\delta_{EB}=\frac{4PL^3}{Ebh^3}
+\]
+
+Esta expresión considera únicamente la deformación por flexión.
+Como referencia que incorpora la deformación por corte, puede
+utilizarse la aproximación de Timoshenko:
+
+\[
+\delta_{\text{total}}\approx
+\frac{PL^3}{3EI}+\frac{PL}{kGA},
+\qquad
+G=\frac{E}{2(1+\nu)}
+\]
+
+donde $A=bh$ y, para una sección rectangular, se puede
+considerar aproximadamente $k=5/6$.
+
+Se supone material homogéneo, isotrópico y elástico lineal,
+sección rectangular constante, pequeñas deformaciones,
+empotramiento ideal y carga puntual transversal en el extremo
+libre. Las magnitudes se expresan en unidades SI:
+$P$ en N, $L$, $b$ y $h$ en m, $E$ y $G$ en Pa.
+La deflexión se obtiene en metros y se multiplica por 1000
+para expresarla en milímetros.
+
+La relación se presenta como referencia física para el
+problema de vigas en voladizo; no se afirma que reproduzca
+exactamente el generador de los datos sintéticos.
+
+\section*{5. Declaración de uso de IA}
+
+Se utilizó ChatGPT como herramienta de apoyo para comprender
+los conceptos de división de datos, escalamiento y fuga de
+información, además de orientar la identificación de riesgos
+y la redacción del informe. La ejecución del procedimiento,
+la revisión de sus resultados y la responsabilidad sobre
+el contenido de esta entrega corresponden al estudiante.
+
+\end{document}
