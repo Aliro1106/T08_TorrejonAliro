@@ -4,16 +4,16 @@ Test 08 — Auditoría de un pipeline de datos
 
 1. Descripción
 
-Este proyecto corresponde al desarrollo de la Actividad 1 del Test 08 de la Unidad 4. Su objetivo es auditar y corregir un procedimiento de preparación de datos aplicado a un conjunto de datos sintéticos de vigas, identificando riesgos que podrían afectar la evaluación de un modelo predictivo.
+Este proyecto corresponde al desarrollo de la Actividad 1 de la Unidad 4. Su objetivo es auditar y corregir un procedimiento de preparación de datos aplicado a un conjunto de datos sintéticos de vigas, identificando riesgos que podrían afectar la evaluación de un modelo predictivo.
 
-El conjunto de datos contiene 12 vigas, identificadas mediante `beam_id`, con cinco casos de carga por cada una, totalizando 60 observaciones.
+El conjunto de datos contiene 12 vigas, identificadas mediante `beam_id`, con cinco casos de carga por cada una, siendo en total 60 observaciones.
 
 2. Estructura del proyecto
 
 Los archivos se encuentran organizados de la siguiente manera:
 
 - `codigo_corregido_t8.py`: código Python con las correcciones implementadas.
-- `datos/`: carpeta que contiene el archivo `datos_vigas_test08.csv`, utilizado como conjunto de datos.
+- `datos/`: carpeta que contiene el archivo `datos_vigas_test08.csv`, que contiene los datos utilizados para trabajar en esta actividad.
 - `salidas/`: carpeta que contiene el archivo `salida_control.txt`, con los resultados de la ejecución y las comprobaciones realizadas.
 - `pdf latex/`: carpeta que contiene el archivo fuente `main.tex`, utilizado para elaborar el informe técnico.
 
