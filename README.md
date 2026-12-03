@@ -36,17 +36,24 @@ La ejecución del código corregido permitió obtener:
 
 Estos resultados permiten verificar que la división agrupada y el procedimiento de escalamiento se ejecutaron correctamente.
 
-5. Ejecución
+## 5. Ejecución
 
-Para reproducir el procedimiento se requiere Python y las bibliotecas `pandas` y `scikit-learn`.
+Para ejecutar el procedimiento se requiere Python y las bibliotecas `pandas` y `scikit-learn`.
 
-El archivo CSV debe conservar su ubicación dentro de la carpeta `datos/`. Desde la carpeta principal del proyecto, ejecutar:
+Antes de ejecutar el programa, se debe disponer de los siguientes archivos:
+
+- El archivo `codigo_corregido_t8.py`, ubicado en la carpeta principal del proyecto.
+- El archivo `datos_vigas_test08.csv`, ubicado dentro de la carpeta `datos/`.
+
+Ambos archivos son necesarios para la ejecución. El código utiliza el CSV como fuente de datos para realizar la división agrupada, aplicar el escalamiento y ejecutar las comprobaciones de control.
+
+Desde la carpeta principal del proyecto, ejecutar:
 
 ```bash
 python codigo_corregido_t8.py
 ```
 
-El programa realiza la división de los datos, aplica el escalamiento y muestra los resultados de las comprobaciones de control.
+Los resultados de control se encuentran documentados en la carpeta `salidas/`.
 
 6. Declaración de uso de inteligencia artificial
 
