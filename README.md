@@ -21,7 +21,7 @@ Los archivos se encuentran organizados de la siguiente manera:
 
 Se identificaron y corrigieron los siguientes riesgos del procedimiento original:
 
-1. **Fuga de información (data leakage):** se corrigió el orden del escalamiento, ajustando el `StandardScaler` únicamente con los datos de entrenamiento y aplicándolo posteriormente al conjunto de prueba.
+1. **Fuga de información:** se corrigió el orden del escalamiento, ajustando el `StandardScaler` únicamente con los datos de entrenamiento y aplicándolo posteriormente al conjunto de prueba.
 2. **División incorrecta de los datos:** se implementó una división agrupada mediante `GroupShuffleSplit`, utilizando `beam_id` para mantener todas las observaciones de una misma viga dentro de un único conjunto.
 3. **Ausencia de verificación de exclusividad:** se incorporó una comprobación automática para asegurar que no existan identificadores de vigas compartidos entre entrenamiento y prueba.
 
