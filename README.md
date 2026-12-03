@@ -1,63 +1,83 @@
 # T08_TorrejonAliro - README
 
+1. Descripción del proyecto
 
-1. Descripción
+Este proyecto contiene el código original, el código corregido y el conjunto de datos utilizados para realizar la auditoría de un procedimiento de preparación de datos de vigas.
 
-Este proyecto corresponde al desarrollo de la Actividad 1 de la Unidad 4. Su objetivo es auditar y corregir un procedimiento de preparación de datos aplicado a un conjunto de datos sintéticos de vigas, identificando riesgos que podrían afectar la evaluación de un modelo predictivo.
+El objetivo es corregir y verificar tres aspectos principales:
 
-El conjunto de datos contiene 12 vigas, identificadas mediante `beam_id`, con cinco casos de carga por cada una, siendo en total 60 observaciones.
+- Evitar la fuga de información durante el escalamiento de las variables.
+- Realizar la división de los datos agrupando las observaciones por identificador de viga (`beam_id`).
+- Comprobar que no existan vigas compartidas entre los conjuntos de entrenamiento y prueba.
 
-2. Estructura del proyecto
+2. Archivos incluidos
 
-Los archivos se encuentran organizados de la siguiente manera:
+- `pipeline_para_auditar.py`: código original proporcionado para la auditoría.
+- `codigo_corregido_t8.py`: archivo que contiene el código corregido que debe reproducirse en Google Colab.
+- `datos_vigas_test08.csv`: conjunto de datos utilizado en el procedimiento.
 
-- `codigo_corregido_t8.py`: código Python con las correcciones implementadas.
-- `datos/`: carpeta que contiene el archivo `datos_vigas_test08.csv`, que contiene los datos utilizados para trabajar en esta actividad.
-- `salidas/`: carpeta que contiene el archivo `salida_control.txt`, con los resultados de la ejecución y las comprobaciones realizadas.
-- `pdf latex/`: carpeta que contiene el archivo fuente `main.tex`, utilizado para elaborar el informe técnico.
+3. Requisitos
 
-3. Correcciones implementadas
+Para reproducir el procedimiento se necesita:
 
-Se identificaron y corrigieron los siguientes riesgos del procedimiento original:
+- Una cuenta de Google para acceder a Google Colab.
+- Conexión a internet.
+- Las bibliotecas `pandas` y `scikit-learn`.
 
-1. **Fuga de información:** se corrigió el orden del escalamiento, ajustando el `StandardScaler` únicamente con los datos de entrenamiento y aplicándolo posteriormente al conjunto de prueba.
-2. **División incorrecta de los datos:** se implementó una división agrupada mediante `GroupShuffleSplit`, utilizando `beam_id` para mantener todas las observaciones de una misma viga dentro de un único conjunto.
-3. **Ausencia de verificación de exclusividad:** se incorporó una comprobación automática para asegurar que no existan identificadores de vigas compartidos entre entrenamiento y prueba.
+Estas bibliotecas normalmente ya están disponibles en Google Colab.
 
-4. Resultado de la auditoría
+4. Ejecución en Google Colab
 
-La ejecución del código corregido permitió obtener:
+### Paso 1. Abrir Google Colab
 
-- 9 vigas en entrenamiento, equivalentes a 45 observaciones.
-- 3 vigas en prueba, equivalentes a 15 observaciones.
-- Exclusividad de grupos: **APROBADA**.
-- Escalamiento: ajustado únicamente con entrenamiento.
+Ingresar a https://colab.research.google.com/ y crear un notebook nuevo.
 
-Estos resultados permiten verificar que la división agrupada y el procedimiento de escalamiento se ejecutaron correctamente.
+### Paso 2. Subir los archivos
 
-## 5. Ejecución
+En el panel izquierdo de Colab, seleccionar el apartado **Archivos** y utilizar la opción de subir archivos.
 
-Para ejecutar el procedimiento se requiere Python y las bibliotecas `pandas` y `scikit-learn`.
+Subir los siguientes archivos al directorio principal de la sesión:
 
-Antes de ejecutar el programa, se debe disponer de los siguientes archivos:
+- `pipeline_para_auditar.py`
+- `datos_vigas_test08.csv`
 
-- El archivo `codigo_corregido_t8.py`, ubicado en la carpeta principal del proyecto.
-- El archivo `datos_vigas_test08.csv`, ubicado dentro de la carpeta `datos/`.
+El archivo `codigo_corregido_t8.py` se conserva como fuente del código que se debe reproducir en el notebook.
 
-Ambos archivos son necesarios para la ejecución. El código utiliza el CSV como fuente de datos para realizar la división agrupada, aplicar el escalamiento y ejecutar las comprobaciones de control.
+### Paso 3. Incorporar el código corregido
 
-Desde la carpeta principal del proyecto, ejecutar:
+Abrir `codigo_corregido_t8.py` con un editor de texto, copiar su contenido y pegarlo en una celda de código del notebook de Colab.
 
-```bash
-python codigo_corregido_t8.py
-```
+El código utiliza `!cat pipeline_para_auditar.py` para mostrar el contenido del procedimiento original antes de ejecutar las correcciones.
 
-Los resultados de control se encuentran documentados en la carpeta `salidas/`.
+### Paso 4. Ejecutar el procedimiento
 
-6. Declaración de uso de inteligencia artificial
+Ejecutar la celda que contiene el código corregido.
 
-Se utilizó ChatGPT como herramienta de apoyo para comprender los conceptos de división de datos, escalamiento y fuga de información; identificar los riesgos del procedimiento original; orientar las correcciones del código y redactar el informe técnico.
+El programa cargará el conjunto de datos, comprobará su estructura, realizará la división agrupada por identificador de viga y aplicará el escalamiento utilizando exclusivamente los datos de entrenamiento.
 
-Asimismo, se recibió asistencia para desarrollar el archivo fuente LaTeX (`main.tex`), incluyendo su estructura, organización y presentación del contenido.
+### Paso 5. Revisar los resultados
 
-La revisión del procedimiento, la ejecución del código y la responsabilidad sobre el contenido y los resultados de la entrega corresponden al estudiante.
+Si el procedimiento se ejecuta correctamente, se mostrarán los resultados de la división y las comprobaciones de auditoría.
+
+5. Resultados esperados
+
+Con la configuración utilizada (`test_size=0.20` y `random_state=7`), se espera obtener:
+
+- 9 vigas en el conjunto de entrenamiento.
+- 3 vigas en el conjunto de prueba.
+- 45 observaciones de entrenamiento.
+- 15 observaciones de prueba.
+- Exclusividad de grupos aprobada.
+- Escalamiento ajustado exclusivamente con los datos de entrenamiento.
+
+La comprobación de exclusividad permite verificar que las observaciones de una misma viga no se distribuyan simultáneamente entre entrenamiento y prueba.
+
+6. Consideraciones
+
+La división se realiza mediante `GroupShuffleSplit`, utilizando `beam_id` como identificador de grupo. El escalador `StandardScaler` se ajusta únicamente con los datos de entrenamiento y posteriormente se aplica al conjunto de prueba mediante `transform`.
+
+El procedimiento corresponde a una auditoría de preparación y división de datos. No incluye el entrenamiento de una red neuronal ni la evaluación de un modelo predictivo.
+
+7. Declaración de uso de inteligencia artificial
+
+Se utilizó ChatGPT como herramienta de apoyo para comprender los conceptos de división de datos, escalamiento y fuga de información; identificar los riesgos del procedimiento original; orientar las correcciones del código y redactar el informe técnico. Asimismo, se recibió asistencia para desarrollar el archivo fuente LaTeX (`main.tex`), incluyendo su estructura, organización y presentación del contenido. La revisión del procedimiento, la ejecución del código y la responsabilidad sobre el contenido y los resultados de la entrega corresponden al estudiante.
